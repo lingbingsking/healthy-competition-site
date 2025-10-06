@@ -4,40 +4,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Healthy Competition & Sports Etiquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
-body { margin:0; font-family: 'Poppins', sans-serif; background: linear-gradient(120deg, #a8edea, #fed6e3); overflow-x: hidden; }
-.section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px; transition: transform 0.5s; }
-h1 { color: #0077b6; font-size: 2.5em; margin-bottom: 20px; }
-h2 { color: #0096c7; margin: 20px 0; }
-p { font-size: 1.1em; max-width: 600px; text-align: center; }
-.button { padding: 15px 25px; background:#00b4d8; color:#fff; border:none; border-radius:10px; cursor:pointer; margin-top:20px; font-size:1em; }
-.button:hover { background:#0077b6; }
-.monkey { position: fixed; top:20px; right:20px; width:100px; animation: swing 3s infinite alternate; }
-@keyframes swing { 0% { transform: rotate(0deg);} 100% { transform: rotate(15deg);}}
-.quiz-card { background:#fff; border-radius:20px; padding:20px; margin:20px; max-width:500px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+/* Global Styles */
+body, html { margin:0; padding:0; font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+.section { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:50px; transition: all 1s ease; position: relative; }
+h1 { font-size:3em; color:#0077b6; margin-bottom:20px; }
+h2 { font-size:2em; color:#0096c7; margin-bottom:15px; }
+p { font-size:1.2em; max-width:700px; text-align:center; }
+.button { padding:15px 25px; background:#00b4d8; color:#fff; border:none; border-radius:12px; cursor:pointer; margin-top:20px; font-size:1.1em; transition:0.3s; }
+.button:hover { background:#0077b6; transform:scale(1.05); }
+/* Decorations */
+.decoration { position:absolute; width:50px; height:50px; background:radial-gradient(circle,#ffd600,#ff6f00); border-radius:50%; animation: floatAnim 6s infinite alternate; }
+@keyframes floatAnim {0% {transform: translateY(0);} 100% {transform: translateY(-30px);}}
+/* Monkey */
+.monkey { position: fixed; top:20px; right:20px; width:120px; animation: swing 3s infinite alternate; z-index:999; }
+@keyframes swing {0%{transform:rotate(0deg);} 100%{transform:rotate(15deg);}}
+/* Confetti */
 .confetti { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
+/* Quiz Card */
+.quiz-card { background:#fff; border-radius:20px; padding:30px; margin:20px; max-width:500px; box-shadow:0 5px 25px rgba(0,0,0,0.3); position:relative; }
+.quiz-card button { display:block; margin:10px auto; }
+/* Parallax Background */
+.parallax-bg { position:absolute; top:0; left:0; width:100%; height:100%; background: url('https://i.imgur.com/8u5Xq2p.png') no-repeat center/cover; z-index:-1; opacity:0.2; }
 </style>
 </head>
 <body>
 <img src="https://i.imgur.com/3r3N3O7.png" class="monkey" alt="monkey">
-<div id="sections">
-  <div class="section" style="background:#a0e7e5;" id="section1">
-    <h1>Healthy Competition & Sports Etiquette 🏆</h1>
-    <p>Learn the importance of healthy competition and how to show good sportsmanship in all activities!</p>
-    <button class="button" onclick="nextSection()">Start Learning ➡️</button>
-  </div>
-  <div class="section" style="background:#b4f8c8;" id="section2">
-    <div class="quiz-card" id="quiz1">
-      <h2>Quiz 1: What shows good sports etiquette?</h2>
-      <p>a) Cheering for your teammate<br>b) Yelling at opponent<br>c) Ignoring the referee</p>
-      <button class="button" onclick="answer(true, this)">Select A ✅</button>
-      <button class="button" onclick="answer(false, this)">Select B ❌</button>
-      <button class="button" onclick="answer(false, this)">Select C ❌</button>
-    </div>
+<div class="confetti" id="confetti"></div>
+<div class="section" style="background:#a0e7e5;" id="section1">
+  <h1>Healthy Competition & Sports Etiquette 🏆</h1>
+  <p>Learn why healthy competition is important and how good sports etiquette can make you a true champion!</p>
+  <button class="button" onclick="nextSection()">Start Learning ➡️</button>
+</div>
+<div class="section" style="background:#b4f8c8;" id="section2">
+  <div class="quiz-card" id="quiz1">
+    <h2>Quiz 1: Which shows good sports etiquette?</h2>
+    <p>a) Cheering for your teammate<br>b) Yelling at opponent<br>c) Ignoring the referee</p>
+    <button class="button" onclick="answer(true, this)">Select A ✅</button>
+    <button class="button" onclick="answer(false, this)">Select B ❌</button>
+    <button class="button" onclick="answer(false, this)">Select C ❌</button>
   </div>
 </div>
-<div class="confetti" id="confetti"></div>
-<audio id="correct-sound" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+<div class="section" style="background:#fcd5ce;" id="section3">
+  <div class="quiz-card" id="quiz2">
+    <h2>Quiz 2: Which behavior is NOT good etiquette?</h2>
+    <p>a) Shaking hands after match<br>b) Blaming teammates for mistakes<br>c) Complimenting opponent</p>
+    <button class="button" onclick="answer(false, this)">Select A ❌</button>
+    <button class="button" onclick="answer(true, this)">Select B ✅</button>
+    <button class="button" onclick="answer(false, this)">Select C ❌</button>
+  </div>
+</div>
 <script>
 let currentSection = 0;
 const sections = document.querySelectorAll('.section');
@@ -48,16 +65,17 @@ function nextSection(){
   }
 }
 function answer(correct, btn){
+  const audio = new Audio('https://www.soundjay.com/button/sounds/button-3.mp3');
+  audio.play();
   if(correct){
-    document.getElementById('correct-sound').play();
     createConfetti();
     btn.style.background='#00c853';
   } else btn.style.background='#d50000';
 }
 function createConfetti(){
   const confetti = document.getElementById('confetti');
-  for(let i=0;i<100;i++){
-    const div = document.createElement('div');
+  for(let i=0;i<50;i++){
+    const div=document.createElement('div');
     div.style.position='absolute';
     div.style.width='10px';
     div.style.height='10px';
@@ -65,7 +83,6 @@ function createConfetti(){
     div.style.left=Math.random()*window.innerWidth+'px';
     div.style.top='0px';
     div.style.opacity=Math.random();
-    div.style.transform='rotate('+Math.random()*360+'deg)';
     confetti.appendChild(div);
     let speed=Math.random()*5+2;
     let fall=setInterval(()=>{
@@ -74,6 +91,14 @@ function createConfetti(){
       else div.style.top=top+speed+'px';
     },30);
   }
+}
+// Generate Decorations
+for(let i=0;i<50;i++){
+  const deco=document.createElement('div');
+  deco.className='decoration';
+  deco.style.left=Math.random()*window.innerWidth+'px';
+  deco.style.top=Math.random()*window.innerHeight+'px';
+  document.body.appendChild(deco);
 }
 </script>
 </body>
